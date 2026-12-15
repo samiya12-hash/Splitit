@@ -2,3 +2,4 @@ __pycache__/
 .venv/
 splitit.db
 .DS_Store
+CLAUDE.md
