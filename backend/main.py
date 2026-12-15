@@ -1,0 +1,54 @@
+from contextlib import asynccontextmanager
+
+from fastapi import Depends, FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
+from sqlmodel import Session, select
+
+from .database import create_db, get_session
+from .logic import calculate_balances, settle_up
+from .models import Expense, ExpenseCreate, ExpenseSplit, Member, MemberCreate, Trip, TripCreate
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    create_db()  # creates splitit.db and the tables on first run
+    yield
+
+
+app = FastAPI(title="splitit API", lifespan=lifespan)
+
+# Let the frontend (Live Server, port 5500) call this API from the browser.
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://127.0.0.1:5500", "http://localhost:5500"],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+
+# ---------- Worked example: create a trip ----------
+@app.post("/trips", status_code=201)
+def create_trip(data: TripCreate, session: Session = Depends(get_session)) -> Trip:
+    trip = Trip(name=data.name)
+    session.add(trip)
+    session.commit()
+    session.refresh(trip)  # reload it so trip.id is filled in
+    return trip
+
+
+# ---------- Helper you will reuse in every endpoint ----------
+def get_trip_or_404(trip_id: str, session: Session) -> Trip:
+    trip = session.get(Trip, trip_id)
+    if trip is None:
+        raise HTTPException(status_code=404, detail="Trip not found")
+    return trip
+
+
+# ---------- TODO: your endpoints ----------
+# GET    /trips/{trip_id}                       -> trip + members + expenses
+# POST   /trips/{trip_id}/members               -> body: MemberCreate
+# DELETE /trips/{trip_id}/members/{member_id}   -> 400 if they are in an expense
+# POST   /trips/{trip_id}/expenses              -> body: ExpenseCreate
+#        (check paid_by and every split_between id belong to this trip!)
+# DELETE /trips/{trip_id}/expenses/{expense_id} -> status 204
+# GET    /trips/{trip_id}/settle                -> {"balances": {...}, "payments": [...]}

@@ -1,0 +1,38 @@
+/* tokens.css — the design's colors, fonts and sizes (copied from Figma) */
+:root {
+  /* surfaces */
+  --bg: #0B0D12;
+  --surface: #151922;
+  --surface-2: #1E2330;
+  --line: #2A3040;
+  /* text */
+  --text: #F4F6FB;
+  --muted: #8C95A8;
+  --ink: #0B0D12;            /* dark text on lime/white buttons */
+  /* accents */
+  --lime: #D4FF3F;           /* primary actions */
+  --violet: #7C6CFF;
+  --coral: #FF6B5B;          /* owes */
+  --mint: #34E0A1;           /* gets */
+  --amber: #FFB547;
+  --sky: #4CC9F0;
+  --hero: linear-gradient(90deg, var(--violet), var(--coral));
+  /* type */
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-body: "DM Sans", system-ui, sans-serif;
+  /* shape */
+  --radius-card: 24px;
+  --radius-item: 16px;
+  --radius-input: 14px;
+  --radius-pill: 999px;
+  --gap: 24px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+}
+h1, h2, .hero-total { font-family: var(--font-display); }

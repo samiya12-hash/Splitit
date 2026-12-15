@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>splitit — Split the Bill</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="logo" href="/"><span class="logo-dot"></span>splitit</a>
+    <button id="reset-btn" class="btn btn-ghost">Reset</button>
+  </header>
+
+  <main class="page">
+    <!-- Hero: trip name, total, avatars, share -->
+    <section class="hero" id="hero">
+      <div class="hero-info">
+        <span class="tag" id="trip-meta">12–14 Dec · 4 friends</span>
+        <h1 id="trip-name">Cox's Bazar Trip</h1>
+        <p class="muted">Total spent</p>
+        <p class="hero-total" id="trip-total">Tk 8,000</p>
+      </div>
+      <div class="hero-actions">
+        <div class="avatar-stack" id="avatar-stack"></div>
+        <button id="share-btn" class="btn btn-white">Share link</button>
+      </div>
+    </section>
+
+    <div class="columns">
+      <!-- Column 1: add expense + members -->
+      <div class="col">
+        <section class="card">
+          <h2>Add expense</h2>
+          <form id="expense-form" novalidate>
+            <label>What was it? <input name="title" placeholder="Dinner at Poushee"></label>
+            <label>Amount <input name="amount" type="number" min="0" step="0.01"></label>
+            <fieldset><legend>Paid by</legend><div class="chips" id="paid-by"></div></fieldset>
+            <fieldset><legend>Split between</legend><div class="chips" id="split-between"></div></fieldset>
+            <p class="error" id="expense-error" hidden></p>
+            <button class="btn btn-lime" type="submit">+ Add expense</button>
+          </form>
+        </section>
+
+        <section class="card">
+          <h2>Members</h2>
+          <form id="member-form" class="row">
+            <input name="name" placeholder="e.g. Rahim" autocomplete="off">
+            <button class="btn btn-ghost" type="submit">+ Add</button>
+          </form>
+          <ul class="members" id="member-list"></ul>
+        </section>
+      </div>
+
+      <!-- Column 2: expenses -->
+      <div class="col">
+        <section class="card">
+          <h2>Expenses</h2>
+          <ul class="expenses" id="expense-list"></ul>
+        </section>
+      </div>
+
+      <!-- Column 3: balances + settle up -->
+      <div class="col">
+        <section class="card">
+          <h2>Balances</h2>
+          <ul class="balances" id="balance-list"></ul>
+        </section>
+        <section class="card">
+          <div class="row space-between">
+            <h2>Settle up</h2>
+            <button id="copy-btn" class="btn btn-ghost">Copy</button>
+          </div>
+          <ul class="payments" id="payment-list"></ul>
+        </section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
