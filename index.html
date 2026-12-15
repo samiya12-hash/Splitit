@@ -5,24 +5,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>splitit — Split the Bill</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/style.css">
   <script type="module" src="js/main.js"></script>
 </head>
 <body>
   <header class="topbar">
-    <a class="logo" href="/"><span class="logo-dot"></span>splitit</a>
-    <button id="reset-btn" class="btn btn-ghost">Reset</button>
+    <a class="logo" href="/"><span class="logo-star" aria-hidden="true">★</span>splitit</a>
+    <button id="reset-btn" class="btn btn-white">Reset</button>
   </header>
 
   <main class="page">
     <!-- Hero: trip name, total, avatars, share -->
     <section class="hero" id="hero">
       <div class="hero-info">
-        <span class="tag" id="trip-meta">12–14 Dec · 4 friends</span>
+        <span class="tag" id="trip-meta">12–14 Dec · 4 legends</span>
         <h1 id="trip-name">Cox's Bazar Trip</h1>
-        <p class="muted">Total spent</p>
+        <p class="hero-label">Damage so far</p>
         <p class="hero-total" id="trip-total">Tk 8,000</p>
       </div>
       <div class="hero-actions">
@@ -35,22 +35,23 @@
       <!-- Column 1: add expense + members -->
       <div class="col">
         <section class="card">
-          <h2>Add expense</h2>
+          <h2>Add an expense</h2>
+          <p class="muted">Who paid for what?</p>
           <form id="expense-form" novalidate>
             <label>What was it? <input name="title" placeholder="Dinner at Poushee"></label>
-            <label>Amount <input name="amount" type="number" min="0" step="0.01"></label>
-            <fieldset><legend>Paid by</legend><div class="chips" id="paid-by"></div></fieldset>
+            <label>How much? <input name="amount" type="number" min="0" step="0.01"></label>
+            <fieldset><legend>Who paid?</legend><div class="chips" id="paid-by"></div></fieldset>
             <fieldset><legend>Split between</legend><div class="chips" id="split-between"></div></fieldset>
             <p class="error" id="expense-error" hidden></p>
-            <button class="btn btn-lime" type="submit">+ Add expense</button>
+            <button class="btn btn-yellow" type="submit">+ Add it!</button>
           </form>
         </section>
 
         <section class="card">
-          <h2>Members</h2>
+          <h2>The squad</h2>
           <form id="member-form" class="row">
             <input name="name" placeholder="e.g. Rahim" autocomplete="off">
-            <button class="btn btn-ghost" type="submit">+ Add</button>
+            <button class="btn btn-white" type="submit">+ Add</button>
           </form>
           <ul class="members" id="member-list"></ul>
         </section>
@@ -67,13 +68,13 @@
       <!-- Column 3: balances + settle up -->
       <div class="col">
         <section class="card">
-          <h2>Balances</h2>
+          <h2>Who's up, who's down</h2>
           <ul class="balances" id="balance-list"></ul>
         </section>
         <section class="card">
           <div class="row space-between">
-            <h2>Settle up</h2>
-            <button id="copy-btn" class="btn btn-ghost">Copy</button>
+            <h2>Pay up, buttercup</h2>
+            <button id="copy-btn" class="btn btn-white">Copy</button>
           </div>
           <ul class="payments" id="payment-list"></ul>
         </section>

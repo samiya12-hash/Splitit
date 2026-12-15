@@ -1,5 +1,6 @@
 // state.js — the single source of truth. The page is just a picture of this object.
-export const COLORS = ["#4CC9F0", "#FFB547", "#7C6CFF", "#FF6B5B", "#34E0A1", "#D4FF3F"];
+// One fun color per friend: sky, yellow, lilac, pink, mint, red (from tokens.css)
+export const COLORS = ["#6EC6FF", "#FFD23F", "#B79CFF", "#FF8FB1", "#5BD9A0", "#FF6B6B"];
 const STORAGE_KEY = "splitit:v1";
 
 export const sampleState = {
