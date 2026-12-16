@@ -77,7 +77,9 @@ export function renderExpenses(expenses, members) {
       el("strong", "", formatTk(expense.amount)),
       el("span", "muted", `${formatTk(each)} each`)
     );
-    li.append(info, amounts);
+    const remove = el("button", "delete", "×");
+    remove.setAttribute("aria-label", `Delete ${expense.title}`);
+    li.append(info, amounts, remove);
     list.append(li);
   }
 }

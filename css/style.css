@@ -253,6 +253,22 @@ ul{
      }   
 .chip:has(input:focus-visible) { outline: 3px solid var(--ink); outline-offset: 2px; }
 .chip .avatar { width: 28px; height: 28px; font-size: 13px; }
+.expense-info{
+    margin-right: auto;   /* pushes the price and the x to the right */
+}
+.delete{
+    align-self: center;
+    padding: 4px 6px;
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+}
+.delete:hover{
+    color: var(--owes-text);
+}
 @media (max-width: 900px) {
     .columns{
         grid-template-columns: 1fr;

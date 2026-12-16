@@ -69,8 +69,65 @@ document.querySelector("#member-list").addEventListener("click", (event) => {
   update();
 });
 
-// ---------- TODO Step 5: add an expense ----------
-// ---------- TODO Step 7: copy payments, delete expense ----------
+const expenseForm = document.querySelector("#expense-form");
+
+expenseForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+
+  // 1. read the form (each key is an input's name="...")
+  const data = new FormData(expenseForm);
+  const title = data.get("title").trim();
+  const amount = Number(data.get("amount"));        // form values are always text
+  const paidBy = data.get("paidBy");                // null if nobody is chosen
+  const splitBetween = data.getAll("splitBetween"); // a list of member ids
+
+  // 2. check it
+  if (title === "") {
+    showError("#expense-error", "What was it for?");
+    return;
+  }
+  if (!(amount > 0)) {
+    showError("#expense-error", "Type an amount bigger than 0.");
+    return;
+  }
+  if (!paidBy) {
+    showError("#expense-error", "Who paid?");
+    return;
+  }
+  if (splitBetween.length === 0) {
+    showError("#expense-error", "Pick at least one person to split with.");
+    return;
+  }
+
+  // 3. change state
+  state.expenses.push({
+    id: crypto.randomUUID(),
+    title: title,
+    amount: amount,
+    paidBy: paidBy,
+    splitBetween: splitBetween,
+    category: "other",
+  });
+
+  // 4. save and redraw
+  showError("#expense-error", "");
+  saveState();
+  expenseForm.reset();   // before update(): reset() unticks the chips,
+  update();              // then update() draws them ticked again
+});
+
+// ---------- Delete an expense (event delegation, like removing a friend) ----------
+document.querySelector("#expense-list").addEventListener("click", (event) => {
+  const button = event.target.closest(".delete");
+  if (!button) return;               // the click was not on a × button
+
+  const id = button.closest("li").dataset.id;
+  state.expenses = state.expenses.filter((e) => e.id !== id);
+  saveState();
+  update();
+});
+
+// ---------- TODO Step 7: copy payments ----------
 // ---------- TODO Step 8: reset button ----------
 
 loadState();
