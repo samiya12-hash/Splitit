@@ -25,13 +25,17 @@ export const sampleState = {
 export const state = structuredClone(sampleState);
 
 export function saveState() {
-  // TODO (Step 8): turn `state` into a string with JSON.stringify
-  //                and store it with localStorage.setItem(STORAGE_KEY, ...)
+  // localStorage can only keep text, so turn the object into a string first
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
 }
 
 export function loadState() {
-  // TODO (Step 8): read it back with localStorage.getItem(STORAGE_KEY)
-  //   - null (first visit)?  keep the sample data, do nothing
-  //   - a string?  JSON.parse it inside try { } catch { }
-  //     then copy it into state:  Object.assign(state, parsed)
+  const saved = localStorage.getItem(STORAGE_KEY);
+  if (saved === null) return;          // first visit: keep the sample data
+
+  try {
+    Object.assign(state, JSON.parse(saved));   // copy the saved values into state
+  } catch {
+    console.warn("Saved data was broken, so the sample trip is shown instead.");
+  }
 }
