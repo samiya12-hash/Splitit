@@ -39,3 +39,9 @@ export function loadState() {
     console.warn("Saved data was broken, so the sample trip is shown instead.");
   }
 }
+export function clearState() {
+  state.trip = { name: "New trip", dates: "No dates yet" };
+  state.members = [];
+  state.expenses = [];
+  localStorage.removeItem(STORAGE_KEY);   // forget the saved copy too (matters after Step 8)
+}

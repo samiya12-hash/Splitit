@@ -1,6 +1,6 @@
 // main.js — wires events to state. The golden loop lives here:
 //   event -> change state -> saveState() -> update()
-import { state, saveState, loadState, COLORS } from "./state.js";
+import { state, saveState, loadState, COLORS, clearState } from "./state.js";
 import { calculateBalances, settleUp } from "./logic.js";
 import { render } from "./render.js";
 
@@ -132,5 +132,15 @@ document.querySelector("#expense-list").addEventListener("click", (event) => {
 // ---------- TODO Step 7: copy payments ----------
 // ---------- TODO Step 8: reset button ----------
 
+
+document.querySelector("#reset-btn").addEventListener("click", () => {
+  const sure = confirm("Start over? This deletes every friend and expense.");
+  if (!sure) return;                 // user clicked Cancel → do nothing
+
+  clearState();                             // empty the state
+  showError("#member-error", "");    // hide any old error messages
+  showError("#expense-error", "");
+  saveState();                             // redraw the page from the (now empty) state
+});
 loadState();
 update();
