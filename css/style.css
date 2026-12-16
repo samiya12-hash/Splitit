@@ -103,6 +103,7 @@
 .btn-pink{
     background: var(--pink);
 }
+.btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 .btn:hover{
     transform: translate(-1px,-1px);
 }
@@ -210,6 +211,17 @@ ul{
     font-size: 14px;
     line-height: 1;
     cursor: pointer;
+}
+.avatar-stack{
+    display: flex;
+}
+.avatar-stack .avatar{
+    width: 44px;
+    height: 44px;
+    margin-left: -10px;
+}
+.avatar-stack .avatar:first-child{
+    margin-left: 0;
 }
 @media (max-width: 900px) {
     .columns{

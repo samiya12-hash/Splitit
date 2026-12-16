@@ -28,7 +28,6 @@ export function renderMembers(members) {
 }
 
 // ---------- TODO: your turn (same 4 steps each time) ----------
-export function renderHero(state) { /* trip name, meta, total, avatar stack */ }
 export function renderExpenseForm(members) { /* paid-by radios + split checkboxes */ }
 export function renderExpenses(expenses, members) { /* newest first, empty state */ }
 export function renderBalances(balances, members) { /* bar width = |value| / max */ }
@@ -42,4 +41,18 @@ export function render(state, balances, payments) {
   renderExpenses(state.expenses, state.members);
   renderBalances(balances, state.members);
   renderPayments(payments, state.members);
+}
+export function renderHero(state)
+{
+  document.querySelector("#trip-name").textContent = state.trip.name;
+  document.querySelector("#trip-meta").textContent = `${state.trip.dates} · ${state.members.length} legends`;
+  const total = state.expenses.reduce((sum,expense)=>sum+expense.amount,0);
+  document.querySelector("#trip-total").textContent = formatTk(total);
+  const stack = document.querySelector("#avatar-stack");
+  stack.innerHTML = "";
+  for (const m of state.members){
+    const avatar = el("span", "avatar", m.name[0].toUpperCase());
+    avatar.style.background = m.color;
+    stack.append(avatar);
+  }
 }
