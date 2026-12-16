@@ -174,6 +174,32 @@ copyButton.addEventListener("click", async () => {
     copyButton.textContent = "Copy";
   }, 1500);
 });
+
+// ---------- Paid! button (event delegation) ----------
+document.querySelector("#payment-list").addEventListener("click", (event) => {
+  const button = event.target.closest(".paid");      // the class you gave the Paid! button
+  if (!button) return;
+
+  // read back what renderPayments stored on the button
+  const from = button.dataset.from;
+  const to = button.dataset.to;
+  const amount = Number(button.dataset.amount);        // dataset values are strings!
+
+  const fromName = state.members.find((m) => m.id === from).name;
+  const toName = state.members.find((m) => m.id === to).name;
+
+  state.expenses.push({
+    id: crypto.randomUUID(),
+    title: `${fromName} paid ${toName} back`,
+    amount: amount,
+    paidBy: from,              // who handed over the money?
+    splitBetween: [to],      // who "received" it? (an array with one id)
+    category: "settlement",   // marks it as a payback, not real spending
+  });
+
+  saveState();
+  update();
+});
 // ---------- TODO Step 8: reset button ----------
 
 
