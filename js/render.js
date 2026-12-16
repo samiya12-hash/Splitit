@@ -28,8 +28,7 @@ export function renderMembers(members) {
 }
 
 // ---------- TODO: your turn (same 4 steps each time) ----------
-export function renderExpenseForm(members) { /* paid-by radios + split checkboxes */ }
-export function renderExpenses(expenses, members) { /* newest first, empty state */ }
+
 export function renderBalances(balances, members) { /* bar width = |value| / max */ }
 export function renderPayments(payments, members) { /* "Tania → Nadia  Tk 2,000" */ }
 
@@ -54,5 +53,64 @@ export function renderHero(state)
     const avatar = el("span", "avatar", m.name[0].toUpperCase());
     avatar.style.background = m.color;
     stack.append(avatar);
+  }
+}
+export function renderExpenses(expenses, members) { 
+  const list = document.querySelector("#expense-list");
+  list.innerHTML = "";
+  if(expenses.length===0){
+    list.append(el("li", "muted", "No expenses yet. Add one!"));
+    return;  
+  }
+  for (const expense of [...expenses].reverse()){
+    const payer = members.find((m)=>m.id===expense.paidBy);
+    const each = expense.amount/expense.splitBetween.length;
+        const li = el("li", "expense");
+    li.dataset.id = expense.id;
+    const info = el("div","expense-info");
+    info.append(
+      el("strong","",expense.title),
+      el("span", "muted", `${payer.name} paid · split ${expense.splitBetween.length} ways`)
+    );
+    const amounts = el("div", "expense-amounts");
+    amounts.append(
+      el("strong", "", formatTk(expense.amount)),
+      el("span", "muted", `${formatTk(each)} each`)
+    );
+    li.append(info, amounts);
+    list.append(li);
+  }
+}
+export function renderExpenseForm(members) {
+  const paidBy = document.querySelector("#paid-by");
+  paidBy.innerHTML = "";
+  for (const m of members) {
+    const label = el("label", "chip");
+    const input = el("input");
+    input.type = "radio";
+    input.name = "paidBy";      
+    input.value = m.id;     
+    const avatar = el("span", "avatar", m.name[0].toUpperCase());
+    avatar.style.background = m.color;
+    label.append(input, avatar, m.name);
+    paidBy.append(label);
+  };
+
+  const splitBetween = document.querySelector("#split-between");
+  splitBetween.innerHTML = "";
+  for (const m of members) {
+    const label = el("label", "chip");
+
+    const input = el("input");
+    input.type = "checkbox";        
+    input.name = "splitBetween";
+    input.value = m.id;
+    input.checked = true;         
+
+    const avatar = el("span", "avatar", m.name[0].toUpperCase());
+    avatar.style.background = m.color;
+
+    label.append(input, avatar, m.name);
+    splitBetween.append(label);
   }
 }

@@ -4,7 +4,7 @@ export const COLORS = ["#6EC6FF", "#FFD23F", "#B79CFF", "#FF8FB1", "#5BD9A0", "#
 const STORAGE_KEY = "splitit:v1";
 
 export const sampleState = {
-  trip: { name: "Cox's Bazar Trip", dates: "12–14 Dec" },
+  trip: { name: "kuakata", dates: "12–14 Dec" },
   members: [
     { id: "m1", name: "Rahim", color: COLORS[0] },
     { id: "m2", name: "Karim", color: COLORS[1] },

@@ -93,6 +93,7 @@
     padding: 10px 20px;
     box-shadow: var(--shadow-small);
     transition: transform 0.1s,box-shadow 0.1s;
+    white-space: nowrap;
 }
 .btn-white{
     background: var(--surface);
@@ -166,6 +167,7 @@ ul{
     justify-content: space-between;
     margin-top: 16px;
     padding: 14px;
+    gap:12px;
 }
 .members{
     display: flex;
@@ -223,6 +225,34 @@ ul{
 .avatar-stack .avatar:first-child{
     margin-left: 0;
 }
+.expense-info{
+    display: flex;
+    flex-direction: column;
+}
+.expense-amounts{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    white-space: nowrap;
+}
+.expense .muted{
+    margin: 0;
+}
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.chip {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 4px 14px 4px 4px; margin: 0;
+  border: 2px solid var(--ink); border-radius: var(--radius-pill);
+  background: var(--surface); cursor: pointer;
+  position: relative;
+}
+.chip:has(input:checked) { background: var(--yellow); box-shadow: var(--shadow-small); }
+.chip input {
+     position: absolute; opacity: 0;
+      width: 1px; height: 1px; margin: 0; padding: 0;
+     }   
+.chip:has(input:focus-visible) { outline: 3px solid var(--ink); outline-offset: 2px; }
+.chip .avatar { width: 28px; height: 28px; font-size: 13px; }
 @media (max-width: 900px) {
     .columns{
         grid-template-columns: 1fr;
