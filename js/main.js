@@ -140,7 +140,8 @@ document.querySelector("#reset-btn").addEventListener("click", () => {
   clearState();                             // empty the state
   showError("#member-error", "");    // hide any old error messages
   showError("#expense-error", "");
-  saveState();                             // redraw the page from the (now empty) state
+  saveState();
+  update();                             // redraw the page from the (now empty) state
 });
 loadState();
 update();
