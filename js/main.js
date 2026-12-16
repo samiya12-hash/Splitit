@@ -2,7 +2,7 @@
 //   event -> change state -> saveState() -> update()
 import { state, saveState, loadState, COLORS, clearState } from "./state.js";
 import { calculateBalances, settleUp } from "./logic.js";
-import { render } from "./render.js";
+import { render,formatTk } from "./render.js";
 
 function update() {
   const balances = calculateBalances(state.members, state.expenses) ?? {};
@@ -130,6 +130,36 @@ document.querySelector("#expense-list").addEventListener("click", (event) => {
 });
 
 // ---------- TODO Step 7: copy payments ----------
+const copyButton = document.querySelector("#copy-btn");
+
+copyButton.addEventListener("click", async () => {
+  // 1. Work out the payments: the same maths update() uses
+  const payments = settleUp(calculateBalances(state.members, state.expenses));
+
+  // 2. A tiny helper: id → name
+  const nameOf = (id) => state.members.find((m) => m.id === id).name;
+
+  // 3. One line of text per payment
+  const lines = payments.map(
+    (p) => `${nameOf(p.from)} pays ${nameOf(p.to)} ${formatTk(p.amount)}`
+  );
+
+  // 4. Put the lines together, one per row ("\n" = new line)
+  const text = lines.length > 0 ? lines.join("\n") : "Everyone is all square!";
+
+  // 5. Copy: this might fail, so try/catch
+  try {
+    await navigator.clipboard.writeText(text);
+    copyButton.textContent = "Copied!";
+  } catch {
+    copyButton.textContent = "Couldn't copy";
+  }
+
+  // 6. Put the label back after 2 seconds (2000 milliseconds)
+  setTimeout(() => {
+    copyButton.textContent = "Copy";
+  }, 1500);
+});
 // ---------- TODO Step 8: reset button ----------
 
 
