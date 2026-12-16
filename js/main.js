@@ -18,6 +18,20 @@ function showError(id, message) {
 }
 
 const memberForm = document.querySelector("#member-form");
+const showMemberForm = document.querySelector("#show-member-form");
+
+// Open or close the name box in "The squad"
+function toggleMemberForm(open) {
+  memberForm.hidden = !open;
+  showMemberForm.textContent = open ? "Close" : "+ Add";
+  showMemberForm.setAttribute("aria-expanded", open);   // tells screen readers
+  showError("#member-error", "");
+  if (open) memberForm.elements.name.focus();           // ready to type
+}
+
+showMemberForm.addEventListener("click", () => {
+  toggleMemberForm(memberForm.hidden);   // hidden now? then open it
+});
 
 memberForm.addEventListener("submit", (event) => {
   event.preventDefault();                   
@@ -43,10 +57,10 @@ memberForm.addEventListener("submit", (event) => {
     color: COLORS[state.members.length % COLORS.length],
   });
 
-  showError("#member-error", "");   
   saveState();                      
   update();                        
   memberForm.reset();               
+  toggleMemberForm(false);   // close the box (this clears the error too)
 });
 
 document.querySelector("#member-list").addEventListener("click", (event) => {

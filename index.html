@@ -48,10 +48,13 @@
         </section>
 
         <section class="card">
-          <h2>The squad</h2>
-          <form id="member-form" class="row">
+          <div class="row space-between">
+            <h2>The squad</h2>
+            <button id="show-member-form" class="btn btn-white" type="button" aria-expanded="false" aria-controls="member-form">+ Add</button>
+          </div>
+          <form id="member-form" class="row" hidden>
             <input name="name" placeholder="e.g. Rahim" autocomplete="off" aria-label="Friend's name">
-            <button class="btn btn-white" type="submit">+ Add</button>
+            <button class="btn btn-yellow" type="submit">Save</button>
           </form>
           <p class="error" id="member-error" role="alert" hidden></p>
           <ul class="members" id="member-list"></ul>

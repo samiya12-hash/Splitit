@@ -155,6 +155,12 @@ legend{
 .row input{
     margin-top: 0;
 }
+[hidden]{
+    display: none !important;   /* .row sets display: flex, which would show a hidden form */
+}
+#member-form{
+    margin-top: 16px;
+}
 ul{
     list-style: none;
     padding: 0;
