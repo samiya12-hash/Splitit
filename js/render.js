@@ -29,8 +29,7 @@ export function renderMembers(members) {
 
 // ---------- TODO: your turn (same 4 steps each time) ----------
 
-export function renderBalances(balances, members) { /* bar width = |value| / max */ }
-export function renderPayments(payments, members) { /* "Tania → Nadia  Tk 2,000" */ }
+
 
 // One function that redraws everything — call it after every change.
 export function render(state, balances, payments) {
@@ -115,5 +114,73 @@ export function renderExpenseForm(members) {
 
     label.append(input, avatar, m.name);
     splitBetween.append(label);
+  }
+}
+export function renderBalances(balances, members) {
+  const list = document.querySelector("#balance-list");
+  list.innerHTML = "";
+
+  // the biggest amount, ignoring + / −  (|| 1 avoids dividing by 0 when everyone is 0)
+  const max = Math.max(...Object.values(balances).map(Math.abs)) || 1;
+
+  for (const m of members) {                    // loop members, not balances: keeps the squad order
+    const value = balances[m.id] ?? 0;
+
+    let kind = "square";
+    let text = "all square!";
+    if (value > 0) { kind = "gets"; text = `+ ${formatTk(value)}`; }
+    if (value < 0) { kind = "pays";    text = `− ${formatTk(Math.abs(value))}`; }
+
+    const li = el("li", `balance ${kind}`);
+    const avatar = el("span", "avatar", m.name[0].toUpperCase());
+    avatar.style.background = m.color;
+
+    const bar = el("span", "bar");
+    const fill = el("span", "bar-fill");
+    fill.style.width = `${Math.abs(value) / max * 100}%`;
+    bar.append(fill);
+
+    li.append(avatar, el("span", "balance-name", m.name), bar, el("span", "balance-amount", text));
+    list.append(li);
+  }
+}
+export function renderPayments(payments, members) {
+  // 1. FIND + 2. CLEAR
+  const list = document.querySelector("#payment-list");
+  list.innerHTML = "";
+
+  // nothing to pay? (same idea as "No expenses yet")
+  if (payments.length === 0) {
+    list.append(el("li", "muted", "Everyone is all square!"));
+    return;
+  }
+
+  // 3. LOOP
+  for (const p of payments) {
+    // the payment only has ids, so look up the two people
+    const from = members.find((m) => m.id === p.from);
+    const to = members.find((m) => m.id === p.to);
+
+    const li = el("li", "payment");
+
+    // two avatars: the payer, then the receiver
+    const fromAvatar = el("span", "avatar", from.name[0].toUpperCase());
+    fromAvatar.style.background = from.color;
+    const toAvatar = el("span", "avatar", to.name[0].toUpperCase());
+    toAvatar.style.background = to.color;
+
+    // "Tania pays Nadia " + bold amount
+    const text = el("span", "payment-text", `${from.name} pays ${to.name} `);
+    text.append(el("strong", "", formatTk(p.amount)));
+
+    // the Paid! button remembers which payment it belongs to
+    const button = el("button", "btn btn-pink paid", "Paid!");
+    button.dataset.from = p.from;
+    button.dataset.to = p.to;
+    button.dataset.amount = p.amount;
+
+    // 4. APPEND
+    li.append(fromAvatar, toAvatar, text, button);
+    list.append(li);
   }
 }

@@ -267,6 +267,39 @@ ul{
 .delete:hover{
     color: var(--owes-text);
 }
+
+.balance {
+  display: grid;
+  grid-template-columns: 40px 64px 1fr auto;  /* circle, name, bar, amount */
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+}
+.balance .avatar { width: 40px; height: 40px; }
+.balance-name, .balance-amount { font-weight: bold; }
+.bar {
+  height: 14px;
+  background: var(--soft);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-pill);
+  overflow: hidden;         /* keeps the colour inside the round ends */
+}
+.bar-fill { display: block; height: 100%; }
+.gets .bar-fill { background: var(--mint); }   .gets .balance-amount { color: var(--gets-text); }
+.pays .bar-fill { background: var(--red); }    .owes .balance-amount { color: var(--owes-text); }
+.payment {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  padding: 12px 14px;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-item);
+}
+.payment .avatar { width: 38px; height: 38px; flex: none; }   /* none = never squash the circle */
+.payment-text { display: flex; flex-direction: column; margin-right: auto; }
+.payment-text strong { font-size: 19px; white-space: nowrap; }
+.paid { padding: 8px 16px; }
 @media (max-width: 900px) {
     .columns{
         grid-template-columns: 1fr;
