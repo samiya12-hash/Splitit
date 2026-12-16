@@ -122,6 +122,8 @@ document.querySelector("#expense-list").addEventListener("click", (event) => {
   if (!button) return;               // the click was not on a × button
 
   const id = button.closest("li").dataset.id;
+  const expense = state.expenses.find((e) => e.id === id);
+  if (!confirm(`Delete "${expense.title}"?`)) return;
   state.expenses = state.expenses.filter((e) => e.id !== id);
   saveState();
   update();

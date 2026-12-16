@@ -91,7 +91,8 @@ export function renderExpenseForm(members) {
     const input = el("input");
     input.type = "radio";
     input.name = "paidBy";      
-    input.value = m.id;     
+    input.value = m.id;   
+
     const avatar = el("span", "avatar", m.name[0].toUpperCase());
     avatar.style.background = m.color;
     label.append(input, avatar, m.name);
@@ -107,7 +108,7 @@ export function renderExpenseForm(members) {
     input.type = "checkbox";        
     input.name = "splitBetween";
     input.value = m.id;
-    input.checked = true;         
+    input.checked = (m === members[0]);  
 
     const avatar = el("span", "avatar", m.name[0].toUpperCase());
     avatar.style.background = m.color;

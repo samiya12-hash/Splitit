@@ -123,7 +123,7 @@ label{
     font-weight: bold;
     margin-bottom: 16px;
 }
-input{
+input:not([type]), input[type="number"] {
     width: 100%;
     font: inherit;
     padding: 10px 14px;
@@ -228,6 +228,7 @@ ul{
 .expense-info{
     display: flex;
     flex-direction: column;
+    margin-right: auto; 
 }
 .expense-amounts{
     display: flex;
@@ -253,9 +254,6 @@ ul{
      }   
 .chip:has(input:focus-visible) { outline: 3px solid var(--ink); outline-offset: 2px; }
 .chip .avatar { width: 28px; height: 28px; font-size: 13px; }
-.expense-info{
-    margin-right: auto;   /* pushes the price and the x to the right */
-}
 .delete{
     align-self: center;
     padding: 4px 6px;
