@@ -90,7 +90,55 @@ def add_member(trip_id: str, data: MemberCreate, session: Session = Depends(get_
     session.refresh(member)
     return member
 # DELETE /trips/{trip_id}/members/{member_id}   -> 400 if they are in an expense
+@app.delete("/trips/{trip_id}/members/{member_id}", status_code=204)
+def delete_member(trip_id: str, member_id: str, session: Session = Depends(get_session)) -> None:
+    # 1. the trip must exist (404 if not)
+    get_trip_or_404(trip_id, session)
+
+    # 2. the member must exist AND belong to this trip
+    member = session.get(Member, member_id)
+    if member is None or member.trip_id != trip_id:
+        raise HTTPException(status_code=404, detail="Member not found")
+
+    # 3. they can't leave if they paid for, or share, an expense
+    paid = session.exec(select(Expense).where(Expense.paid_by == member_id)).first()
+    shares = session.exec(select(ExpenseSplit).where(ExpenseSplit.member_id == member_id)).first()
+    if paid or shares:
+        raise HTTPException(
+            status_code=400,
+            detail=f"{member.name} is in an expense, so they can't leave the squad yet.",
+        )
+
+    # 4. delete and save (204 = nothing to send back)
+    session.delete(member)
+    session.commit()
+
 # POST   /trips/{trip_id}/expenses              -> body: ExpenseCreate
 #        (check paid_by and every split_between id belong to this trip!)
+@app.post("/trips/{trip_id}/expenses",status_code=201)
+def add_expense(trip_id: str, data: ExpenseCreate, session: Session = Depends(get_session)) -> dict:
+    get_trip_or_404(trip_id, session)
+    members = session.exec(select(Member).where(Member.trip_id==trip_id)).all()
+    member_ids = {m.id for m in members}
+    if data.paid_by not in member_ids:
+        raise HTTPException(status_code=400,detail="The payer is not in this trip")
+    if not set(data.split_between)<=set(member_ids):
+        raise HTTPException(status_code=400,detail="Someone in the split isn't in the trip")
+    title = data.title.strip()
+    if not title:
+        raise HTTPException(status_code=400,detail="Give it a name")
+    expense = Expense(
+        trip_id = trip_id,
+        title = title,
+        amount = data.amount,
+        paid_by=data.paid_by,
+        category = data.category,
+    )
+    session.add(expense)
+    for ids in set(data.split_between):
+        session.add(ExpenseSplit(expense_id=expense.trip_id ,member_id=ids))
+    session.commit()
+    session.refresh(expense)
+    return expense_out(expense,session)
 # DELETE /trips/{trip_id}/expenses/{expense_id} -> status 204
 # GET    /trips/{trip_id}/settle                -> {"balances": {...}, "payments": [...]}
