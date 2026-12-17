@@ -75,7 +75,7 @@ document.querySelector("#member-list").addEventListener("click", async (event) =
 
 const expenseForm = document.querySelector("#expense-form");
 
-expenseForm.addEventListener("submit", (event) => {
+expenseForm.addEventListener("submit", async (event) => {
   event.preventDefault();
 
   // 1. read the form (each key is an input's name="...")
@@ -103,36 +103,28 @@ expenseForm.addEventListener("submit", (event) => {
     return;
   }
 
-  // 3. change state
-  state.expenses.push({
-    id: crypto.randomUUID(),
-    title: title,
-    amount: amount,
-    paidBy: paidBy,
-    splitBetween: splitBetween,
-    category: "other",
-  });
+ const button = expenseForm.querySelector('button[type="submit"]');
+  button.disabled = true;
+  button.textContent = "Saving…";
 
-  // 4. save and redraw
-  showError("#expense-error", "");
-  saveState();
-  expenseForm.reset();   // before update(): reset() unticks the chips,
-  update();              // then update() draws them ticked again
+  try {
+    await api.addExpense(tripId, {
+      title: title,
+      amount: amount,
+      paidBy: paidBy,
+      splitBetween: splitBetween,
+      category: "other",
+    });
+    showError("#expense-error", "");
+    expenseForm.reset();          // reset BEFORE reload, like before
+    await reload();
+  } catch (err) {
+    showError("#expense-error", err.message);
+  } finally {
+    button.disabled = false;
+    button.textContent = "+ Add it!";
+  }
 });
-
-// ---------- Delete an expense (event delegation, like removing a friend) ----------
-document.querySelector("#expense-list").addEventListener("click", (event) => {
-  const button = event.target.closest(".delete");
-  if (!button) return;               // the click was not on a × button
-
-  const id = button.closest("li").dataset.id;
-  const expense = state.expenses.find((e) => e.id === id);
-  if (!confirm(`Delete "${expense.title}"?`)) return;
-  state.expenses = state.expenses.filter((e) => e.id !== id);
-  saveState();
-  update();
-});
-
 // ---------- TODO Step 7: copy payments ----------
 const copyButton = document.querySelector("#copy-btn");
 
