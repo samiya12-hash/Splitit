@@ -161,3 +161,20 @@ def delete_expense(trip_id: str, expense_id: str, session: Session = Depends(get
     session.delete(expense)
     session.commit()
 # GET    /trips/{trip_id}/settle                -> {"balances": {...}, "payments": [...]}
+@app.get("/trips/{trip_id}/settle")
+def get_settlement(trip_id: str, session: Session = Depends(get_session)) -> dict:
+    # 1. the trip must exist (404 if not)
+    get_trip_or_404(trip_id, session)
+
+    # 2. read this trip's members and expenses
+    members = session.exec(select(Member).where(Member.trip_id == trip_id)).all()
+    expenses = session.exec(select(Expense).where(Expense.trip_id == trip_id)).all()
+
+    # 3. turn the database objects into the plain data logic.py expects
+    member_ids = [m.id for m in members]
+    expense_dicts = [expense_out(e, session) for e in expenses]
+
+    # 4. do the maths
+    balances = calculate_balances(member_ids, expense_dicts)
+    payments = settle_up(balances)
+    return {"balances": balances, "payments": payments}
