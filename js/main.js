@@ -8,6 +8,7 @@ function update() {
   const balances = calculateBalances(state.members, state.expenses) ?? {};
   const payments = settleUp(balances) ?? [];
   render(state, balances, payments);
+  showError("#member-error", "");   // a successful change clears the old squad error
 }
 
 

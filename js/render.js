@@ -9,7 +9,7 @@ export function el(tag, className, text) {
 }
 
 // 8000 -> "Tk 8,000"   (en-IN groups like 1,00,000 — the way we write lakh)
-export const formatTk = (n) => "Tk " + new Intl.NumberFormat("en-IN").format(n);
+export const formatTk = (n) => "Tk " + new Intl.NumberFormat("en-IN", { maximumFractionDigits: 0 }).format(n);
 
 // ---------- Worked example: copy this pattern for every list ----------
 export function renderMembers(members) {
@@ -125,7 +125,7 @@ export function renderBalances(balances, members) {
   const max = Math.max(...Object.values(balances).map(Math.abs)) || 1;
 
   for (const m of members) {                    // loop members, not balances: keeps the squad order
-    const value = balances[m.id] ?? 0;
+    const value = Math.round(balances[m.id] ?? 0);
 
     let kind = "square";
     let text = "all square!";
