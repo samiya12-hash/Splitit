@@ -4,7 +4,7 @@ I love going on trips with friends, but I hate the part at the end where nobody 
  
 **🔗 Live demo:** [samiya12-hash.github.io/Splitit](https://samiya12-hash.github.io/Splitit/)
 &nbsp;·&nbsp; **API docs:** [splitit-api-82wb.onrender.com/docs](https://splitit-api-82wb.onrender.com/docs)
-&nbsp;·&nbsp; **🎨 Design:** [Figma]([PASTE-YOUR-FIGMA-LINK-HERE](https://www.figma.com/design/35MHtAZ0Vsukx3jli5RtDR/Split-the-Bill-%E2%80%94-UI-Design?node-id=15-136&t=aSmSsUgxHpwYpCmt-1))
+&nbsp;·&nbsp; **🎨 Design:** [Figma](https://www.figma.com/design/35MHtAZ0Vsukx3jli5RtDR/Split-the-Bill-%E2%80%94-UI-Design?node-id=15-136)
 > The API runs on a free server that sleeps when nobody uses it, so the **first load can take up to a minute**. After that it's fast.
 <p align="center">
   <img src="https://github.com/user-attachments/assets/20b6364a-ff1b-4495-8288-83349efbcf82" alt="splitit trip page" width="49%">
