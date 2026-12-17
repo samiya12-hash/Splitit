@@ -328,3 +328,32 @@ ul{
         align-items: center;
     }
 }
+
+/* ---------- Home page (index.html) ---------- */
+.home {
+    max-width: 560px;               /* one narrow column, like the design */
+    margin: 0 auto;
+    padding: 40px 20px 60px;
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap);
+}
+.home-title {
+    font-size: 44px;
+    line-height: 1.15;
+    margin: 0;
+}
+.highlight {                         /* the pink sticker behind "not friendships." */
+    display: inline-block;
+    background: var(--pink);
+    padding: 2px 14px 6px;
+    margin-top: 8px;
+    border-radius: var(--radius-input);
+    transform: rotate(-1.5deg);
+}
+.home > .muted { margin: -12px 0 0; font-size: 17px; }
+
+@media (max-width: 500px) {
+    .home { padding: 24px 16px 40px; }
+    .home-title { font-size: 34px; }
+}
