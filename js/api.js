@@ -1,5 +1,9 @@
 // api.js — Phase 2: every call to the FastAPI backend lives here.
-const API_URL = "http://127.0.0.1:8000";
+// On my laptop → local server. On GitHub Pages → the Render server.
+const IS_LOCAL = ["localhost", "127.0.0.1"].includes(location.hostname);
+const API_URL = IS_LOCAL
+  ? "http://127.0.0.1:8000"
+  : "https://splitit-api-82wb.onrender.com"; 
 
 // One helper that every function below uses.
 async function request(path, options = {}) {
