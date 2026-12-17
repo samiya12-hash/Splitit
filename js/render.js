@@ -44,7 +44,8 @@ export function renderHero(state)
 {
   document.querySelector("#trip-name").textContent = state.trip.name;
   document.querySelector("#trip-meta").textContent = `${state.trip.dates} · ${state.members.length} legends`;
-  const total = state.expenses.reduce((sum,expense)=>sum+expense.amount,0);
+  const spending = state.expenses.filter((expense) => expense.category !== "settlement");
+  const total = spending.reduce((sum, expense) => sum + expense.amount, 0);
   document.querySelector("#trip-total").textContent = formatTk(total);
   const stack = document.querySelector("#avatar-stack");
   stack.innerHTML = "";
@@ -107,7 +108,7 @@ export function renderExpenseForm(members) {
     input.type = "checkbox";        
     input.name = "splitBetween";
     input.value = m.id;
-    input.checked = (m === members[0]);  
+    input.checked = 0;  
 
     const avatar = el("span", "avatar", m.name[0].toUpperCase());
     avatar.style.background = m.color;

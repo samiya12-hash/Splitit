@@ -292,7 +292,7 @@ ul{
 }
 .bar-fill { display: block; height: 100%; }
 .gets .bar-fill { background: var(--mint); }   .gets .balance-amount { color: var(--gets-text); }
-.pays .bar-fill { background: var(--red); }    .owes .balance-amount { color: var(--owes-text); }
+.pays .bar-fill { background: var(--red); }    .pays .balance-amount { color: var(--owes-text); }
 .payment {
   display: flex;
   align-items: center;
