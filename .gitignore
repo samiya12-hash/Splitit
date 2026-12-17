@@ -3,3 +3,4 @@ __pycache__/
 splitit.db
 .DS_Store
 CLAUDE.md
+.pytest_cache/

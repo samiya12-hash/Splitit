@@ -1,5 +1,6 @@
 // main.js — wires events to state. The golden loop lives here:
 //   event -> change state -> saveState() -> update()
+import * as api from "./api.js";
 import { state, saveState, loadState, COLORS, clearState } from "./state.js";
 import { calculateBalances, settleUp } from "./logic.js";
 import { render,formatTk } from "./render.js";
@@ -214,5 +215,29 @@ document.querySelector("#reset-btn").addEventListener("click", () => {
   saveState();
   update();                             // redraw the page from the (now empty) state
 });
-loadState();
-update();
+// which trip? read ?trip=... from the address bar (BOM: location)
+const tripId = new URLSearchParams(location.search).get("trip");
+
+// ask the server for the latest data, copy it into state, redraw
+async function reload() {
+  const fresh = await api.getTrip(tripId);
+  Object.assign(state, fresh);
+  update();
+}
+
+async function start() {
+  try {
+    if (!tripId) {
+      // no trip in the URL yet → make one and put its id in the address bar
+      const name = prompt("Name your trip:", "My trip") || "My trip";
+      const trip = await api.createTrip(name);
+      location.search = `?trip=${trip.id}`;   // this reloads the page with the new id
+      return;
+    }
+    await reload();
+  } catch (err) {
+    showError("#app-error", `Couldn't load this trip: ${err.message}. Is the server running?`);
+  }
+}
+
+start();

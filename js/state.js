@@ -22,7 +22,7 @@ export const sampleState = {
 };
 
 // A deep copy, so changing `state` never changes `sampleState`.
-export const state = structuredClone(sampleState);
+export const state = { trip: { name: "Loading…", dates: "" }, members: [], expenses: [] };
 
 export function saveState() {
   // localStorage can only keep text, so turn the object into a string first
