@@ -60,24 +60,17 @@ memberForm.addEventListener("submit", async (event) => {
   }
 });
 
-document.querySelector("#member-list").addEventListener("click", (event) => {
+document.querySelector("#member-list").addEventListener("click", async (event) => {
   const button = event.target.closest(".remove");
-  if (!button) return;                  
+  if (!button) return;
+  const id = button.closest("li").dataset.id;
 
-  const id = button.closest("li").dataset.id; 
-  const member = state.members.find((m) => m.id === id);
-  const used = state.expenses.some(
-    (e) => e.paidBy === id || e.splitBetween.includes(id)
-  );
-  if (used) {
-    showError("#member-error", `${member.name} is in an expense, so they can't leave the squad yet.`);
-    return;
+  try {
+    await api.deleteMember(tripId, id);
+    await reload();
+  } catch (err) {
+    showError("#member-error", err.message);
   }
-
-  state.members = state.members.filter((m) => m.id !== id); 
-  showError("#member-error", "");
-  saveState();
-  update();
 });
 
 const expenseForm = document.querySelector("#expense-form");
