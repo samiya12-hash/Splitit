@@ -329,6 +329,8 @@ ul{
     }
 }
 
+.tag:empty { display: none; }   /* no text yet (e.g. trip not found): hide the empty pill */
+
 /* ---------- Home page (index.html) ---------- */
 .home {
     max-width: 560px;               /* one narrow column, like the design */
