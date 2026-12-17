@@ -35,34 +35,29 @@ showMemberForm.addEventListener("click", () => {
   toggleMemberForm(memberForm.hidden);   // hidden now? then open it
 });
 
-memberForm.addEventListener("submit", (event) => {
-  event.preventDefault();                   
-
-  const name = memberForm.elements.name.value.trim();   
-
+memberForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const name = memberForm.elements.name.value.trim();
   if (name === "") {
     showError("#member-error", "Type a name first!");
-    return;                                   
-  }
-
-  const taken = state.members.some(
-    (m) => m.name.toLowerCase() === name.toLowerCase()
-  );
-  if (taken) {
-    showError("#member-error", `${name} is already in the squad.`);
     return;
   }
 
-  state.members.push({
-    id: crypto.randomUUID(),
-    name: name,
-    color: COLORS[state.members.length % COLORS.length],
-  });
+  const button = memberForm.querySelector('button[type="submit"]');
+  button.disabled = true;
+  button.textContent = "Saving…";
 
-  saveState();                      
-  update();                        
-  memberForm.reset();               
-  toggleMemberForm(false);   // close the box (this clears the error too)
+  try {
+    await api.addMember(tripId, name);
+    memberForm.reset();
+    toggleMemberForm(false);
+    await reload();
+  } catch (err) {
+    showError("#member-error", err.message);
+  } finally {
+    button.disabled = false;
+    button.textContent = "Save";
+  }
 });
 
 document.querySelector("#member-list").addEventListener("click", (event) => {
