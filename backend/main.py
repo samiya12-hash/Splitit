@@ -42,10 +42,29 @@ def get_trip_or_404(trip_id: str, session: Session) -> Trip:
     if trip is None:
         raise HTTPException(status_code=404, detail="Trip not found")
     return trip
+def split_ids(expense_id: str, session: Session) -> list[str]:
+    rows = session.exec(
+        select(ExpenseSplit).where(ExpenseSplit.expense_id == expense_id)
+    ).all()
+    return [row.member_id for row in rows]
 
+
+def expense_out(expense: Expense, session: Session) -> dict:
+    # all the expense's columns + its split list, ready to send as JSON
+    return {**expense.model_dump(), "split_between": split_ids(expense.id, session)}
 
 # ---------- TODO: your endpoints ----------
 # GET    /trips/{trip_id}                       -> trip + members + expenses
+@app.get("/trips/{trip_id}")
+def get_trip(trip_id: str, session: Session = Depends(get_session)):
+    trip = get_trip_or_404(trip_id,session)
+    members = session.exec(select(Member).where(Member.trip_id==trip_id)).all()
+    expenses = session.exec(select(Expense).where(Expense.trip_id==trip_id)).all()
+    return {
+        "trip": trip,
+        "members": members,
+        "expenses": [expense_out(e, session) for e in expenses],
+    }
 # POST   /trips/{trip_id}/members               -> body: MemberCreate
 # DELETE /trips/{trip_id}/members/{member_id}   -> 400 if they are in an expense
 # POST   /trips/{trip_id}/expenses              -> body: ExpenseCreate
