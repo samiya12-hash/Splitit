@@ -141,4 +141,23 @@ def add_expense(trip_id: str, data: ExpenseCreate, session: Session = Depends(ge
     session.refresh(expense)
     return expense_out(expense,session)
 # DELETE /trips/{trip_id}/expenses/{expense_id} -> status 204
+@app.delete("/trips/{trip_id}/expenses/{expense_id}", status_code=204)
+def delete_expense(trip_id: str, expense_id: str, session: Session = Depends(get_session)) -> None:
+    get_trip_or_404(trip_id, session)
+
+    # 1. the expense must exist AND belong to this trip
+    expense = session.get(Expense, expense_id)
+    if expense is None or expense.trip_id != trip_id:
+        raise HTTPException(status_code=404, detail="Expense not found")
+
+    # 2. delete the children first: its split rows
+    rows = session.exec(
+        select(ExpenseSplit).where(ExpenseSplit.expense_id == expense_id)
+    ).all()
+    for row in rows:
+        session.delete(row)
+
+    # 3. then the parent: the expense itself
+    session.delete(expense)
+    session.commit()
 # GET    /trips/{trip_id}/settle                -> {"balances": {...}, "payments": [...]}
