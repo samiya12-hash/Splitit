@@ -125,6 +125,23 @@ expenseForm.addEventListener("submit", async (event) => {
     button.textContent = "+ Add it!";
   }
 });
+// ---------- Delete an expense (event delegation, like removing a friend) ----------
+document.querySelector("#expense-list").addEventListener("click", async(event) => {
+  const button = event.target.closest(".delete");
+  if (!button) return;               // the click was not on a × button
+
+  const id = button.closest("li").dataset.id;
+  const expense = state.expenses.find((e) => e.id === id);
+  if (!confirm(`Delete "${expense.title}"?`)) return;
+
+  try {
+    await api.deleteExpense(tripId, id);
+    await reload();
+  } catch (err) {
+    showError("#expense-error", err.message);
+  }
+});
+
 // ---------- TODO Step 7: copy payments ----------
 const copyButton = document.querySelector("#copy-btn");
 
