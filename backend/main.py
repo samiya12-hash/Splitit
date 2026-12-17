@@ -136,7 +136,7 @@ def add_expense(trip_id: str, data: ExpenseCreate, session: Session = Depends(ge
     )
     session.add(expense)
     for ids in set(data.split_between):
-        session.add(ExpenseSplit(expense_id=expense.trip_id ,member_id=ids))
+        session.add(ExpenseSplit(expense_id=expense.id ,member_id=ids))
     session.commit()
     session.refresh(expense)
     return expense_out(expense,session)
