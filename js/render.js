@@ -43,7 +43,8 @@ export function render(state, balances, payments) {
 export function renderHero(state)
 {
   document.querySelector("#trip-name").textContent = state.trip.name;
-  document.querySelector("#trip-meta").textContent = `${state.trip.dates} · ${state.members.length} legends`;
+  const dates = state.trip.dates ? `${state.trip.dates} · ` : "";
+document.querySelector("#trip-meta").textContent = `${dates}${state.members.length} legends`;
   const spending = state.expenses.filter((expense) => expense.category !== "settlement");
   const total = spending.reduce((sum, expense) => sum + expense.amount, 0);
   document.querySelector("#trip-total").textContent = formatTk(total);
