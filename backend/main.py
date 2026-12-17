@@ -1,3 +1,4 @@
+import os
 from contextlib import asynccontextmanager
 
 from fastapi import Depends, FastAPI, HTTPException
@@ -16,14 +17,24 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(title="splitit API", lifespan=lifespan)
+# Which websites may call this API? Online, Render sets ALLOWED_ORIGINS.
+# On your laptop it's empty → only Live Server is allowed.
+ALLOWED_ORIGINS = os.environ.get(
+    "ALLOWED_ORIGINS", "http://127.0.0.1:5500,http://localhost:5500"
+).split(",")
 
-# Let the frontend (Live Server, port 5500) call this API from the browser.
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://127.0.0.1:5500", "http://localhost:5500"],
+    allow_origins=ALLOWED_ORIGINS,
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+
+# ---------- Health check: "is the server alive?" ----------
+@app.get("/")
+def health():
+    return {"status": "ok"}
 
 
 # ---------- Worked example: create a trip ----------
