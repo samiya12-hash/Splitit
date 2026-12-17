@@ -175,42 +175,44 @@ copyButton.addEventListener("click", async () => {
 });
 
 // ---------- Paid! button (event delegation) ----------
-document.querySelector("#payment-list").addEventListener("click", (event) => {
-  const button = event.target.closest(".paid");      // the class you gave the Paid! button
+document.querySelector("#payment-list").addEventListener("click", async (event) => {
+  const button = event.target.closest(".paid");
   if (!button) return;
-
-  // read back what renderPayments stored on the button
   const from = button.dataset.from;
   const to = button.dataset.to;
-  const amount = Number(button.dataset.amount);        // dataset values are strings!
-
+  const amount = Number(button.dataset.amount);
   const fromName = state.members.find((m) => m.id === from).name;
   const toName = state.members.find((m) => m.id === to).name;
 
-  state.expenses.push({
-    id: crypto.randomUUID(),
-    title: `${fromName} paid ${toName} back`,
-    amount: amount,
-    paidBy: from,              // who handed over the money?
-    splitBetween: [to],      // who "received" it? (an array with one id)
-    category: "settlement",   // marks it as a payback, not real spending
-  });
-
-  saveState();
-  update();
+  button.disabled = true;               // no double payments!
+  try {
+    await api.addExpense(tripId, {
+      title: `${fromName} paid ${toName} back`,
+      amount: amount,
+      paidBy: from,
+      splitBetween: [to],
+      category: "settlement",
+    });
+    await reload();
+  } catch (err) {
+    showError("#app-error", err.message);
+    button.disabled = false;
+  } 
 });
 // ---------- TODO Step 8: reset button ----------
 
 
-document.querySelector("#reset-btn").addEventListener("click", () => {
-  const sure = confirm("Start over? This deletes every friend and expense.");
-  if (!sure) return;                 // user clicked Cancel → do nothing
+// ---------- New trip ----------
+document.querySelector("#reset-btn").addEventListener("click", async () => {
+  const name = prompt("Name your new trip:", "My trip");
+  if (name === null) return;            // user pressed Cancel
 
-  clearState();                             // empty the state
-  showError("#member-error", "");    // hide any old error messages
-  showError("#expense-error", "");
-  saveState();
-  update();                             // redraw the page from the (now empty) state
+  try {
+    const trip = await api.createTrip(name.trim() || "My trip");
+    location.search = `?trip=${trip.id}`;   // go to the new trip
+  } catch (err) {
+    showError("#app-error", err.message);
+  }
 });
 // which trip? read ?trip=... from the address bar (BOM: location)
 const tripId = new URLSearchParams(location.search).get("trip");
