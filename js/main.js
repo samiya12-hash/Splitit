@@ -1,5 +1,5 @@
 // main.js — wires events to state. The golden loop lives here:
-//   event -> change state -> saveState() -> update()
+//event -> api call -> reload().
 import * as api from "./api.js";
 import { state, saveState, loadState, COLORS, clearState } from "./state.js";
 import { calculateBalances, settleUp } from "./logic.js";
@@ -219,18 +219,11 @@ shareButton.addEventListener("click", async () => {
   }
 });
 
-// ---------- New trip ----------
-document.querySelector("#reset-btn").addEventListener("click", async () => {
-  const name = prompt("Name your new trip:", "My trip");
-  if (name === null) return;            // user pressed Cancel
-
-  try {
-    const trip = await api.createTrip(name.trim() || "My trip");
-    location.search = `?trip=${trip.id}`;   // go to the new trip
-  } catch (err) {
-    showError("#app-error", err.message);
-  }
+// ---------- New trip → go to the Home page ----------
+document.querySelector("#reset-btn").addEventListener("click", () => {
+  location.href = "./";
 });
+
 // which trip? read ?trip=... from the address bar (BOM: location)
 const tripId = new URLSearchParams(location.search).get("trip");
 
@@ -244,10 +237,7 @@ async function reload() {
 async function start() {
   try {
     if (!tripId) {
-      // no trip in the URL yet → make one and put its id in the address bar
-      const name = prompt("Name your trip:", "My trip") || "My trip";
-      const trip = await api.createTrip(name);
-      location.search = `?trip=${trip.id}`;   // this reloads the page with the new id
+      location.href = "./";    // no trip in the address → go to the Home page
       return;
     }
     await reload();
