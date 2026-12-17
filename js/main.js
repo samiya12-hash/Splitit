@@ -200,7 +200,24 @@ document.querySelector("#payment-list").addEventListener("click", async (event) 
   } 
 });
 // ---------- TODO Step 8: reset button ----------
+// ---------- Share link ----------
+const shareButton = document.querySelector("#share-btn");
 
+shareButton.addEventListener("click", async () => {
+  const url = location.href;                 // the full address, with ?trip=...
+
+  try {
+    if (navigator.share) {                   // phone: open the share menu
+      await navigator.share({ title: `${state.trip.name} · splitit`, url: url });
+    } else {                                 // laptop: copy the link
+      await navigator.clipboard.writeText(url);
+      shareButton.textContent = "Link copied!";
+      setTimeout(() => (shareButton.textContent = "Share link"), 1500);
+    }
+  } catch {
+    // the user closed the share menu: that's fine, do nothing
+  }
+});
 
 // ---------- New trip ----------
 document.querySelector("#reset-btn").addEventListener("click", async () => {
