@@ -19,10 +19,49 @@ async function request(path, options = {}) {
 export function createTrip(name) {
   return request("/trips", { method: "POST", body: JSON.stringify({ name }) });
 }
+function toState(data) {
+  return {
+    trip: { id: data.trip.id, name: data.trip.name, dates: "" },
+    members: data.members,            // id, name, color: already the same names
+    expenses: data.expenses.map((e) => ({
+      id: e.id,
+      title: e.title,
+      amount: e.amount,
+      paidBy: e.paid_by,
+      splitBetween: e.split_between,
+      category: e.category,
+    })),
+  };
+}
+export async function getTrip(tripId) {
+  const data = await request(`/trips/${tripId}`);
+  return toState(data);
+}
 
-// ---------- TODO: one small function per endpoint ----------
-// export function getTrip(tripId) { ... }
-// export function addMember(tripId, name) { ... }
-// export function addExpense(tripId, expense) { ... }
-// export function deleteExpense(tripId, expenseId) { ... }
-// export function getSettlement(tripId) { ... }
+export function addMember(tripId, name) {
+  return request(`/trips/${tripId}/members`, {
+    method: "POST",
+    body: JSON.stringify({name}),
+  });
+}
+
+export function deleteMember(tripId, memberId) {
+  return request(`/trips/${tripId}/members/${memberId}`, { method: "DELETE" });
+}
+
+export function addExpense(tripId, expense) {
+  return request(`/trips/${tripId}/expenses`, {
+    method: "POST",
+    body: JSON.stringify({               // JS names → Python names
+      title: expense.title,
+      amount: expense.amount,
+      paid_by: expense.paidBy,
+      split_between: expense.splitBetween,
+      category: expense.category,
+    }),
+  });
+}
+
+export function deleteExpense(tripId, expenseId) {
+  return request(`/trips/${tripId}/expenses/${expenseId}`, { method: "DELETE" });
+}
